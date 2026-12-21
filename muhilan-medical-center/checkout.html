@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | MUHILAN MEDICAL CENTER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="mmcPreloader" class="mmc-preloader"><div class="mmc-spinner"></div></div>
+  <div id="mmc-header-host"></div>
+
+  <main>
+    <section class="mmc-page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="mmc-breadcrumb">
+          <ol class="breadcrumb mb-1">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+            <li class="breadcrumb-item active">Checkout</li>
+          </ol>
+        </nav>
+        <h1 class="h3 fw-bold mb-1">Multi-Step Checkout</h1>
+        <p class="small text-muted mb-0">Frontend checkout &amp; payment interface (ready for backend payment gateway integration).</p>
+      </div>
+    </section>
+
+    <section class="mmc-section">
+      <div class="container" id="mmcCheckoutContainer">
+        <!-- 4-Step Stepper -->
+        <div class="mmc-stepper">
+          <div class="mmc-step-item active" data-step="1">
+            <span class="mmc-step-num">1</span>
+            <div>
+              <div class="small fw-bold">Customer Info</div>
+              <div class="text-muted" style="font-size:0.72rem;">Contact details</div>
+            </div>
+          </div>
+          <div class="mmc-step-item" data-step="2">
+            <span class="mmc-step-num">2</span>
+            <div>
+              <div class="small fw-bold">Delivery Address</div>
+              <div class="text-muted" style="font-size:0.72rem;">Shipping destination</div>
+            </div>
+          </div>
+          <div class="mmc-step-item" data-step="3">
+            <span class="mmc-step-num">3</span>
+            <div>
+              <div class="small fw-bold">Order Summary</div>
+              <div class="text-muted" style="font-size:0.72rem;">Items &amp; Rx review</div>
+            </div>
+          </div>
+          <div class="mmc-step-item" data-step="4">
+            <span class="mmc-step-num">4</span>
+            <div>
+              <div class="small fw-bold">Payment Method</div>
+              <div class="text-muted" style="font-size:0.72rem;">COD, Online, or UPI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <!-- Step 1: Customer Information -->
+            <div class="mmc-card p-3 p-md-4 mmc-step-pane" data-step="1">
+              <h5 class="fw-bold mb-3">Step 1: Customer Information</h5>
+              <form id="coStep1Form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="coFullName">Full Name *</label>
+                    <input type="text" class="form-control" id="coFullName" required placeholder="Patient or recipient name">
+                    <div class="invalid-feedback">Full name is required.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="coPhone">Phone Number *</label>
+                    <input type="tel" class="form-control" id="coPhone" data-validate="phone" required placeholder="e.g. 9876543210">
+                    <div class="invalid-feedback">Enter a valid phone number.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold" for="coEmail">Email Address *</label>
+                    <input type="email" class="form-control" id="coEmail" required placeholder="you@example.com">
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                  </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-end">
+                  <button type="button" class="btn btn-mmc-primary px-4" data-next-step="2">
+                    Continue to Delivery Address <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Step 2: Delivery Address -->
+            <div class="mmc-card p-3 p-md-4 mmc-step-pane d-none" data-step="2">
+              <h5 class="fw-bold mb-3">Step 2: Delivery Address</h5>
+              <div id="coSavedAddresses"></div>
+              <form id="coStep2Form" novalidate>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold" for="coStreet">Street Address / House / Landmark *</label>
+                    <input type="text" class="form-control" id="coStreet" required placeholder="Apartment, street, locality">
+                    <div class="invalid-feedback">Street address is required.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="coCity">City *</label>
+                    <input type="text" class="form-control" id="coCity" required placeholder="City">
+                    <div class="invalid-feedback">City is required.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="coState">State / Region *</label>
+                    <input type="text" class="form-control" id="coState" required placeholder="State">
+                    <div class="invalid-feedback">State is required.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="coPostal">PIN / Postal Code *</label>
+                    <input type="text" class="form-control" id="coPostal" required minlength="4" placeholder="Postal code">
+                    <div class="invalid-feedback">Postal code is required.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold" for="coNotes">Delivery Instructions (Optional)</label>
+                    <input type="text" class="form-control" id="coNotes" placeholder="Call on arrival, security gate instructions, etc.">
+                  </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-between">
+                  <button type="button" class="btn btn-outline-secondary" data-prev-step="1"><i class="bi bi-arrow-left me-1"></i>Back</button>
+                  <button type="button" class="btn btn-mmc-primary px-4" data-next-step="3">Continue to Order Summary <i class="bi bi-arrow-right ms-1"></i></button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Step 3: Order Summary & Rx Check -->
+            <div class="mmc-card p-3 p-md-4 mmc-step-pane d-none" data-step="3">
+              <h5 class="fw-bold mb-3">Step 3: Order Summary &amp; Prescription Check</h5>
+              <div id="coStep3Items" class="mb-3"></div>
+              <div id="coRxAttachmentHost" class="mb-3"></div>
+              <div class="mt-4 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-prev-step="2"><i class="bi bi-arrow-left me-1"></i>Back</button>
+                <button type="button" class="btn btn-mmc-primary px-4" data-next-step="4">Continue to Payment <i class="bi bi-arrow-right ms-1"></i></button>
+              </div>
+            </div>
+
+            <!-- Step 4: Payment Method -->
+            <div class="mmc-card p-3 p-md-4 mmc-step-pane d-none" data-step="4">
+              <h5 class="fw-bold mb-1">Step 4: Payment Method</h5>
+              <p class="small text-muted mb-3">Frontend demonstration interface — no live payment is processed at this stage.</p>
+
+              <div class="d-flex flex-column gap-3">
+                <label class="mmc-pay-option selected" data-method="COD">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="radio" name="paymentMethod" value="COD" checked class="form-check-input mt-0">
+                      <div>
+                        <div class="fw-bold">Cash on Delivery (COD)</div>
+                        <div class="small text-muted">Pay via cash or UPI upon medicine delivery after prescription check.</div>
+                      </div>
+                    </div>
+                    <i class="bi bi-cash-coin fs-4 text-success"></i>
+                  </div>
+                </label>
+
+                <label class="mmc-pay-option" data-method="Online Payment">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="radio" name="paymentMethod" value="Online Payment" class="form-check-input mt-0">
+                      <div>
+                        <div class="fw-bold">Online Payment (Cards / NetBanking / Wallets)</div>
+                        <div class="small text-muted">Secure gateway payment through the configured payment service.</div>
+                      </div>
+                    </div>
+                    <i class="bi bi-credit-card-2-front fs-4 text-primary"></i>
+                  </div>
+                </label>
+
+                <div id="onlineDemoPanel" class="alert alert-info small mb-0 d-none">
+                  <i class="bi bi-info-circle me-1"></i>
+                  <strong>Secure Gateway:</strong> Your order is created first, then payment is requested from the configured gateway. Payment is confirmed only after server-side verification.
+                </div>
+
+                <label class="mmc-pay-option" data-method="Direct UPI">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="radio" name="paymentMethod" value="Direct UPI" class="form-check-input mt-0">
+                      <div>
+                        <div class="fw-bold">Direct UPI Payment</div>
+                        <div class="small text-muted">Manual UPI transfer interface with UPI Reference ID submission.</div>
+                      </div>
+                    </div>
+                    <i class="bi bi-qr-code-scan fs-4 text-primary"></i>
+                  </div>
+                </label>
+
+                <div id="upiDetailsPanel" class="mmc-upi-panel d-none">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold small text-primary">Direct UPI Payment Instructions</span>
+                    <span class="badge bg-warning-subtle text-dark">Amount: <span id="upiPayAmount">₹0.00</span></span>
+                  </div>
+                  <div class="mmc-upi-id-box mb-2">
+                    <span>Merchant UPI ID: <strong id="mmcUpiMerchantId">Not configured</strong></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="copyUpiBtn"><i class="bi bi-clipboard me-1"></i>Copy</button>
+                  </div>
+                  <ol class="small text-muted ps-3 mb-3">
+                    <li id="mmcUpiInstructions">Open your preferred UPI app and enter the configured merchant UPI ID shown above.</li>
+                    <li>Enter the exact order total and complete the transfer.</li>
+                    <li>Enter the UPI Transaction / UTR Reference ID below. Payment is marked Paid only after administrator verification.</li>
+                  </ol>
+                  <div>
+                    <label class="form-label small fw-semibold" for="upiReferenceId">UPI Reference / UTR ID *</label>
+                    <input type="text" class="form-control" id="upiReferenceId" placeholder="Enter your UPI UTR reference">
+                    <div class="invalid-feedback">Please enter a valid UPI Reference ID (at least 6 characters).</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-prev-step="3"><i class="bi bi-arrow-left me-1"></i>Back</button>
+                <button type="button" class="btn btn-mmc-accent px-4 fw-bold" id="placeOrderBtn">
+                  <i class="bi bi-check2-circle me-2"></i>Submit Order Request
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Persistent Sidebar Summary -->
+          <div class="col-lg-4">
+            <div class="mmc-summary-card" id="coSidebarSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mmc-footer-host"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

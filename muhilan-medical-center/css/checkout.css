@@ -1,0 +1,171 @@
+/* ==========================================================================
+   MUHILAN MEDICAL CENTER — Cart, Prescription Upload & Checkout Styles
+   ========================================================================== */
+
+/* Multi-Step Checkout Stepper */
+.mmc-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.mmc-step-item {
+  background: var(--mmc-white);
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: var(--mmc-transition);
+  cursor: pointer;
+}
+
+.mmc-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mmc-bg);
+  color: var(--mmc-muted);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mmc-step-item.active {
+  border-color: var(--mmc-primary);
+  background: var(--mmc-primary-soft);
+}
+
+.mmc-step-item.active .mmc-step-num {
+  background: var(--mmc-primary);
+  color: var(--mmc-white);
+}
+
+.mmc-step-item.completed {
+  border-color: var(--mmc-accent);
+  background: var(--mmc-accent-light);
+}
+
+.mmc-step-item.completed .mmc-step-num {
+  background: var(--mmc-accent);
+  color: var(--mmc-white);
+}
+
+/* Payment Method Cards */
+.mmc-pay-option {
+  border: 1.5px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  padding: 1rem;
+  cursor: pointer;
+  transition: var(--mmc-transition);
+  background: var(--mmc-white);
+}
+
+.mmc-pay-option:hover {
+  border-color: var(--mmc-primary);
+}
+
+.mmc-pay-option.selected {
+  border-color: var(--mmc-primary);
+  background: var(--mmc-primary-soft);
+  box-shadow: 0 0 0 3px rgba(10, 94, 176, 0.1);
+}
+
+.mmc-upi-panel {
+  background: #ffffff;
+  border: 1px dashed var(--mmc-primary);
+  border-radius: var(--mmc-radius);
+  padding: 1.1rem;
+}
+
+.mmc-upi-id-box {
+  background: var(--mmc-primary-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--mmc-radius-sm);
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--mmc-primary-dark);
+}
+
+/* Dropzone for Prescription Upload */
+.mmc-dropzone {
+  border: 2px dashed #93c5fd;
+  background: var(--mmc-primary-soft);
+  border-radius: var(--mmc-radius-lg);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--mmc-transition);
+}
+
+.mmc-dropzone.dragover {
+  border-color: var(--mmc-accent);
+  background: var(--mmc-accent-light);
+  transform: scale(1.01);
+}
+
+.mmc-rx-preview-card {
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  padding: 0.85rem;
+  background: var(--mmc-white);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.mmc-rx-preview-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--mmc-border);
+  background: var(--mmc-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Cart Item Row */
+.mmc-cart-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--mmc-border);
+}
+
+.mmc-cart-row:last-child {
+  border-bottom: none;
+}
+
+.mmc-cart-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--mmc-radius-sm);
+  object-fit: contain;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid var(--mmc-border);
+}
+
+.mmc-summary-card {
+  background: var(--mmc-white);
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  padding: 1.25rem;
+  position: sticky;
+  top: 120px;
+}

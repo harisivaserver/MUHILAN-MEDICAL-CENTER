@@ -1,0 +1,328 @@
+/* ==========================================================================
+   MUHILAN MEDICAL CENTER — Product Cards, Catalogue & Details Styles
+   ========================================================================== */
+
+.mmc-product-card {
+  background: var(--mmc-white);
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: var(--mmc-transition);
+  box-shadow: var(--mmc-shadow-xs);
+  position: relative;
+}
+
+.mmc-product-card:hover {
+  border-color: rgba(10, 94, 176, 0.45);
+  box-shadow: var(--mmc-shadow-md);
+  transform: translateY(-3px);
+}
+
+.mmc-product-img-box {
+  position: relative;
+  height: 185px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.6rem 0.45rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.mmc-product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.mmc-product-card:hover .mmc-product-img-box img {
+  transform: scale(1.04);
+}
+
+.mmc-product-badges {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  right: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  z-index: 2;
+}
+
+.mmc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.mmc-badge-otc {
+  background: var(--mmc-accent-light);
+  color: var(--mmc-accent-dark);
+  border: 1px solid rgba(16, 158, 117, 0.25);
+}
+
+.mmc-badge-rx {
+  background: #eff6ff;
+  color: var(--mmc-primary-dark);
+  border: 1px solid rgba(10, 94, 176, 0.25);
+}
+
+.mmc-badge-restricted {
+  background: var(--mmc-danger-bg);
+  color: var(--mmc-danger);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.mmc-badge-discount {
+  background: var(--mmc-warning-bg);
+  color: #92400e;
+}
+
+.mmc-wishlist-toggle {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--mmc-border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--mmc-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: var(--mmc-transition);
+}
+
+.mmc-wishlist-toggle:hover,
+.mmc-wishlist-toggle.active {
+  color: #e11d48;
+  border-color: #fecdd3;
+  background: #fff1f2;
+}
+
+.mmc-product-body {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mmc-product-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mmc-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.mmc-product-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--mmc-dark);
+  margin-bottom: 0.15rem;
+  line-height: 1.3;
+}
+
+.mmc-product-title a {
+  color: inherit;
+}
+
+.mmc-product-title a:hover {
+  color: var(--mmc-primary);
+}
+
+.mmc-product-meta {
+  font-size: 0.78rem;
+  color: var(--mmc-muted);
+  margin-bottom: 0.55rem;
+}
+
+.mmc-product-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.mmc-spec-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--mmc-bg);
+  border: 1px solid var(--mmc-border);
+  color: var(--mmc-text);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+.mmc-product-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.mmc-price-current {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--mmc-dark);
+}
+
+.mmc-price-old {
+  font-size: 0.78rem;
+  color: var(--mmc-muted);
+  text-decoration: line-through;
+  margin-left: 0.35rem;
+}
+
+.mmc-stock-status {
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.mmc-stock-in {
+  color: var(--mmc-accent-dark);
+}
+
+.mmc-stock-low {
+  color: var(--mmc-warning);
+}
+
+.mmc-stock-out {
+  color: var(--mmc-danger);
+}
+
+.mmc-product-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+/* Shop Filters Sidebar */
+.mmc-filter-sidebar {
+  background: var(--mmc-white);
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius);
+  padding: 1.1rem;
+  position: sticky;
+  top: 120px;
+}
+
+.mmc-filter-group {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.mmc-filter-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mmc-filter-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mmc-dark);
+  margin-bottom: 0.55rem;
+}
+
+/* Product Details Page */
+.mmc-pd-gallery {
+  background: var(--mmc-white);
+  border: 1px solid var(--mmc-border);
+  border-radius: var(--mmc-radius-lg);
+  padding: 1.25rem;
+  position: sticky;
+  top: 120px;
+}
+
+.mmc-pd-img-main {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  padding: 0.75rem;
+  border-radius: var(--mmc-radius);
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+}
+
+.mmc-pd-info-table th {
+  width: 38%;
+  color: var(--mmc-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.mmc-pd-info-table td {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--mmc-dark);
+}
+
+.mmc-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--mmc-border);
+  border-radius: var(--mmc-radius-sm);
+  background: var(--mmc-white);
+  overflow: hidden;
+}
+
+.mmc-qty-stepper button {
+  border: none;
+  background: var(--mmc-bg);
+  color: var(--mmc-dark);
+  width: 34px;
+  height: 36px;
+  font-weight: 700;
+  transition: var(--mmc-transition);
+}
+
+.mmc-qty-stepper button:hover {
+  background: var(--mmc-primary-light);
+  color: var(--mmc-primary);
+}
+
+.mmc-qty-stepper input {
+  width: 44px;
+  height: 36px;
+  border: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.mmc-rx-notice-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--mmc-primary);
+  border-radius: var(--mmc-radius);
+  padding: 0.95rem 1rem;
+}
+
+.mmc-restricted-notice-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid var(--mmc-danger);
+  border-radius: var(--mmc-radius);
+  padding: 0.95rem 1rem;
+}

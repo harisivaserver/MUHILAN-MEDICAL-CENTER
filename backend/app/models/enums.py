@@ -1,0 +1,78 @@
+"""Regulatory, order, prescription and payment state vocabularies.
+
+These values are intentionally identical to the flags used by the existing
+frontend catalogue (OTC / RX / RESTRICTED) so no visual change is required.
+"""
+
+from __future__ import annotations
+
+ROLE_CUSTOMER = "customer"
+ROLE_ADMIN = "admin"
+ROLE_PHARMACIST = "pharmacist"
+STAFF_ROLES = (ROLE_ADMIN, ROLE_PHARMACIST)
+USER_ROLES = (ROLE_CUSTOMER, ROLE_ADMIN, ROLE_PHARMACIST)
+
+RX_OTC = "OTC"
+RX_REQUIRED = "RX"
+RX_RESTRICTED = "RESTRICTED"
+RX_STATUSES = (RX_OTC, RX_REQUIRED, RX_RESTRICTED)
+
+SALE_PENDING = "Pending Review"
+SALE_ACTIVE = "Active"
+SALE_INACTIVE = "Inactive"
+SALE_RESTRICTED = "Restricted"
+SALE_STATUSES = (SALE_PENDING, SALE_ACTIVE, SALE_INACTIVE, SALE_RESTRICTED)
+
+PRESCRIPTION_PENDING = "Pending"
+PRESCRIPTION_UNDER_REVIEW = "Under Review"
+PRESCRIPTION_APPROVED = "Approved"
+PRESCRIPTION_REJECTED = "Rejected"
+PRESCRIPTION_STATUSES = (
+    PRESCRIPTION_PENDING,
+    PRESCRIPTION_UNDER_REVIEW,
+    PRESCRIPTION_APPROVED,
+    PRESCRIPTION_REJECTED,
+)
+
+ORDER_PENDING = "Pending"
+ORDER_CONFIRMED = "Confirmed"
+ORDER_PROCESSING = "Processing"
+ORDER_READY = "Ready for Dispatch"
+ORDER_SHIPPED = "Shipped"
+ORDER_DELIVERED = "Delivered"
+ORDER_CANCELLED = "Cancelled"
+ORDER_STATUSES = (
+    ORDER_PENDING,
+    ORDER_CONFIRMED,
+    ORDER_PROCESSING,
+    ORDER_READY,
+    ORDER_SHIPPED,
+    ORDER_DELIVERED,
+    ORDER_CANCELLED,
+)
+
+PAYMENT_PENDING = "Pending"
+PAYMENT_PENDING_VERIFICATION = "Pending Verification"
+PAYMENT_PAID = "Paid"
+PAYMENT_FAILED = "Failed"
+PAYMENT_REFUNDED = "Refunded"
+PAYMENT_STATUSES = (
+    PAYMENT_PENDING,
+    PAYMENT_PENDING_VERIFICATION,
+    PAYMENT_PAID,
+    PAYMENT_FAILED,
+    PAYMENT_REFUNDED,
+)
+
+METHOD_COD = "COD"
+METHOD_ONLINE = "Online Payment"
+METHOD_UPI = "Direct UPI"
+PAYMENT_METHODS = (METHOD_COD, METHOD_ONLINE, METHOD_UPI)
+
+ALLOWED_PRESCRIPTION_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
+ALLOWED_PRESCRIPTION_MIME = {
+    "application/pdf",
+    "image/jpeg",
+    "image/png",
+}
+MAX_SIGNED_URL_ITEMS = 100
