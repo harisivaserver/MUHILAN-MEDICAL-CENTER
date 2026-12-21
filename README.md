@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MUHILAN MEDICAL CENTER — Backend + Frontend Integration
 
 This repository contains the original static pharmacy storefront plus a new Python FastAPI/Supabase backend. The visual frontend was not rebuilt; the backend feeds the existing renderers through a small API bridge.
@@ -141,3 +142,7 @@ Current result: **25 passed**. Supabase, PostgreSQL and payment gateways are moc
 - Online gateway credentials are absent; backend order/payment APIs are implemented, but a gateway-hosted checkout UI must be connected with the real key before customers can complete card payments.
 - The original frontend has no admin page. Admin APIs and Swagger documentation are provided; no admin UI was invented, preserving the "do not rebuild frontend" constraint.
 - All seeded products are intentionally `Pending Review` until verified and activated.
+=======
+# MUHILAN-MEDICAL-CENTER
+MUHILAN MEDICAL CENTER is a full-stack online pharmacy platform featuring medicine categories, product details, prescription uploads, customer authentication, shopping cart, order management, and multiple payment options. Built with HTML, CSS, JavaScript, Python (FastAPI), and Supabase, with Vercel deployment.
+>>>>>>> a2b35ae7a9fc194c66f7b87b2b0b9204d151e7fe
